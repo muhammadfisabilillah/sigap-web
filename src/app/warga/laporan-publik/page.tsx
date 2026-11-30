@@ -33,12 +33,20 @@ async function LaporanPublik({
   await connection();
   const user = await requireRole('Warga');
   const { urut } = await searchParams;
-  const byUpvote = urut === 'dukungan';
+  const byTerbaru = urut === 'terbaru';
 
   const semua = await getAduanPublik();
-  const aduan = byUpvote
-    ? semua.slice().sort((a, b) => b.totalUpvote - a.totalUpvote)
-    : semua;
+  // Default: aduan dengan dukungan terbanyak paling atas.
+  // Jika jumlah dukungan sama, yang lebih baru tetap lebih dulu.
+  const aduan = byTerbaru
+    ? semua
+    : semua
+        .slice()
+        .sort(
+          (a, b) =>
+            b.totalUpvote - a.totalUpvote ||
+            (a.createdAt < b.createdAt ? 1 : a.createdAt > b.createdAt ? -1 : 0),
+        );
 
   return (
     <DashboardShell
@@ -70,22 +78,22 @@ async function LaporanPublik({
           <Link
             href="/warga/laporan-publik"
             className={`rounded-md border px-3 py-1.5 text-sm ${
-              !byUpvote
-                ? 'border-brand bg-brand text-white'
-                : 'border-line bg-card text-muted hover:text-ink'
-            }`}
-          >
-            Terbaru
-          </Link>
-          <Link
-            href="/warga/laporan-publik?urut=dukungan"
-            className={`rounded-md border px-3 py-1.5 text-sm ${
-              byUpvote
+              !byTerbaru
                 ? 'border-brand bg-brand text-white'
                 : 'border-line bg-card text-muted hover:text-ink'
             }`}
           >
             Paling banyak dukungan
+          </Link>
+          <Link
+            href="/warga/laporan-publik?urut=terbaru"
+            className={`rounded-md border px-3 py-1.5 text-sm ${
+              byTerbaru
+                ? 'border-brand bg-brand text-white'
+                : 'border-line bg-card text-muted hover:text-ink'
+            }`}
+          >
+            Terbaru
           </Link>
         </div>
         <Link
