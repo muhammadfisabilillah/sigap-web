@@ -31,11 +31,16 @@ body {
 
 /* ==========================================================================
    Leaflet Map Fixes for Tailwind CSS
-   Mencegah peta Leaflet abu-abu / ubin (tile) tidak muncul karena reset CSS
+   Mencegah ubin (tile) tidak muncul karena reset CSS Tailwind.
+
+   Catatan: jangan memaksa `height: 100% !important` di sini. Semua anak
+   Leaflet bersifat absolute positioning, sehingga jika container induknya
+   tidak punya tinggi tetap, peta akan kolaps menjadi 0px (tidak terlihat)
+   dan menimpa tinggi eksplisit yang diberikan komponen (mis. prop `height`
+   pada AduanMap). Tinggi peta ditentukan oleh masing-masing komponen.
    ========================================================================== */
 .leaflet-container {
   width: 100% !important;
-  height: 100% !important;
   font-family: inherit;
 }
 
