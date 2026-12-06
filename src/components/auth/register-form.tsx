@@ -18,14 +18,11 @@ type RegisterFormProps = {
   kecamatan: KecamatanOption[];
 };
 
-const baseInputClass =
-  'w-full rounded-md border px-3.5 py-2.5 text-sm text-ink placeholder:text-muted/70 transition-colors focus:outline-none focus:ring-2 disabled:bg-paper disabled:text-muted';
+const baseInputClass = 'sigap-input';
 
 function inputClass(hasError: boolean) {
   return `${baseInputClass} ${
-    hasError
-      ? 'border-red-300 focus:border-red-500 focus:ring-red-100'
-      : 'border-line focus:border-brand focus:ring-brand/15'
+    hasError ? 'border-rose-300 focus:border-rose-500 focus:ring-rose-500/15' : ''
   }`;
 }
 
@@ -105,7 +102,7 @@ export function RegisterForm({ kecamatan }: RegisterFormProps) {
         <p
           role="alert"
           aria-live="polite"
-          className="mb-5 border-l-2 border-red-500 bg-red-50 px-3.5 py-3 text-sm text-red-800"
+          className="mb-5 rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-medium text-rose-800"
         >
           {error}
         </p>
@@ -113,7 +110,7 @@ export function RegisterForm({ kecamatan }: RegisterFormProps) {
 
       <form onSubmit={handleSubmit} noValidate className="space-y-4">
         <div>
-          <label htmlFor="nama" className="mb-1.5 block text-sm font-medium text-ink">
+          <label htmlFor="nama" className="mb-1.5 block text-sm font-semibold text-ink">
             Nama lengkap
           </label>
           <input
@@ -134,7 +131,7 @@ export function RegisterForm({ kecamatan }: RegisterFormProps) {
         </div>
 
         <div>
-          <label htmlFor="email" className="mb-1.5 block text-sm font-medium text-ink">
+          <label htmlFor="email" className="mb-1.5 block text-sm font-semibold text-ink">
             Email
           </label>
           <input
@@ -154,9 +151,9 @@ export function RegisterForm({ kecamatan }: RegisterFormProps) {
           />
         </div>
 
-        <div className="grid grid-cols-1 gap-4">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
-            <label htmlFor="noHp" className="mb-1.5 block text-sm font-medium text-ink">
+            <label htmlFor="noHp" className="mb-1.5 block text-sm font-semibold text-ink">
               Nomor HP <span className="font-normal text-muted">(opsional)</span>
             </label>
             <input
@@ -175,7 +172,7 @@ export function RegisterForm({ kecamatan }: RegisterFormProps) {
           <div>
             <label
               htmlFor="kecamatanId"
-              className="mb-1.5 block text-sm font-medium text-ink"
+              className="mb-1.5 block text-sm font-semibold text-ink"
             >
               Kecamatan <span className="font-normal text-muted">(opsional)</span>
             </label>
@@ -200,7 +197,7 @@ export function RegisterForm({ kecamatan }: RegisterFormProps) {
         </div>
 
         <div>
-          <label htmlFor="password" className="mb-1.5 block text-sm font-medium text-ink">
+          <label htmlFor="password" className="mb-1.5 block text-sm font-semibold text-ink">
             Kata sandi
           </label>
           <div className="relative">
@@ -224,7 +221,7 @@ export function RegisterForm({ kecamatan }: RegisterFormProps) {
               onClick={() => setShowPassword((value) => !value)}
               disabled={isLoading}
               aria-label={showPassword ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi'}
-              className="absolute inset-y-0 right-0 cursor-pointer px-3.5 text-xs font-medium text-muted hover:text-ink focus:outline-none"
+              className="absolute inset-y-1.5 right-1.5 cursor-pointer rounded-xl px-3 text-xs font-semibold text-muted transition-colors hover:bg-slate-100 hover:text-ink focus:outline-none"
             >
               {showPassword ? 'Sembunyi' : 'Lihat'}
             </button>
@@ -234,7 +231,7 @@ export function RegisterForm({ kecamatan }: RegisterFormProps) {
         <div>
           <label
             htmlFor="confirmPassword"
-            className="mb-1.5 block text-sm font-medium text-ink"
+            className="mb-1.5 block text-sm font-semibold text-ink"
           >
             Konfirmasi kata sandi
           </label>
@@ -259,18 +256,18 @@ export function RegisterForm({ kecamatan }: RegisterFormProps) {
           <button
             type="submit"
             disabled={isLoading}
-            className="flex w-full cursor-pointer items-center justify-center rounded-md bg-brand px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-brand-hover focus:outline-none focus:ring-2 focus:ring-brand/30 disabled:cursor-not-allowed disabled:opacity-60"
+            className="flex w-full cursor-pointer items-center justify-center rounded-full bg-gradient-to-r from-[#0B1E47] to-[#1D4ED8] px-5 py-3 text-sm font-bold text-white shadow-[0_12px_28px_-8px_rgba(29,78,216,0.45)] transition-all hover:-translate-y-0.5 hover:brightness-110 focus:outline-none focus:ring-4 focus:ring-blue-500/20 disabled:cursor-not-allowed disabled:opacity-60"
           >
             {isLoading ? 'Memproses...' : 'Daftar'}
           </button>
         </div>
       </form>
 
-      <p className="mt-6 text-center text-sm text-muted">
+      <p className="mt-6 text-center text-sm text-secondary">
         Sudah punya akun?{' '}
         <Link
           href="/login"
-          className="font-semibold text-brand transition-colors hover:text-brand-hover hover:underline"
+          className="font-bold text-brand transition-colors hover:text-brand-hover hover:underline"
         >
           Masuk
         </Link>

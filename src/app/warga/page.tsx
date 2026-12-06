@@ -50,21 +50,28 @@ async function WargaDashboard() {
     : 'Belum diajukan';
 
   const isVerified = user.statusAkun === 'Terverifikasi';
+  const totalDiproses = aduanSaya.filter(
+    (a) =>
+      a.status === 'Diproses' ||
+      a.status === 'DiteruskanKecamatan' ||
+      a.status === 'MenungguTinjauan',
+  ).length;
+  const totalSelesai = aduanSaya.filter((a) => a.status === 'Selesai').length;
 
   return (
     <DashboardShell
       user={user}
       title={`Selamat datang, ${user.nama.split(' ')[0]}`}
-      subtitle="Pantau status akun, verifikasi domisili, dan aduan Anda dari satu tempat."
+      subtitle="Pantau status akun, verifikasi domisili, dan progres aduan Anda dari satu tempat."
       cta={
         isVerified
-          ? { label: 'Buat Aduan Sekarang', href: '/warga/aduan/baru' }
+          ? { label: '+ Buat Aduan Sekarang', href: '/warga/aduan/baru' }
           : { label: 'Verifikasi Domisili', href: '/domisili' }
       }
     >
       <OnboardingModal />
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard
           label="Status akun"
           value={STATUS_AKUN_LABEL[user.statusAkun] ?? user.statusAkun}
@@ -78,25 +85,35 @@ async function WargaDashboard() {
           hint={pengajuan ? 'Berkas KTP sedang/sudah ditinjau.' : 'Unggah KTP untuk memulai.'}
         />
         <StatCard
-          label="Aduan saya"
+          label="Total aduan saya"
           value={aduanSaya.length}
-          hint="Total aduan yang Anda buat."
+          hint={`${totalDiproses} sedang diproses`}
+        />
+        <StatCard
+          label="Aduan selesai"
+          value={totalSelesai}
+          tone="success"
+          hint="Laporan Anda yang telah tuntas."
         />
       </div>
 
       {pengajuan?.status === 'Ditolak' ? (
-        <div className="mt-6 border-l-2 border-red-500 bg-red-50 px-4 py-3">
-          <h2 className="text-sm font-semibold text-red-900">Verifikasi domisili ditolak</h2>
-          <p className="mt-1 text-sm text-red-800">
+        <div className="mt-6 rounded-[24px] border border-rose-200 bg-rose-50/90 px-5 py-4 shadow-sm">
+          <h2 className="text-sm font-bold text-rose-900">Verifikasi domisili ditolak</h2>
+          <p className="mt-1 text-sm text-rose-800">
             {pengajuan.catatan ?? 'Silakan ajukan ulang dengan berkas KTP yang lebih jelas.'}
           </p>
-          <a href="/domisili" className="mt-3 inline-block text-sm font-medium text-brand underline">
-            Ajukan ulang
+          <a
+            href="/domisili"
+            className="mt-3 inline-flex items-center rounded-full bg-rose-700 px-4 py-1.5 text-xs font-bold text-white transition-colors hover:bg-rose-800"
+          >
+            Ajukan ulang →
           </a>
         </div>
       ) : null}
 
-      <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">        <ModuleCard
+      <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <ModuleCard
           index={0}
           title={pengajuan ? 'Status verifikasi domisili' : 'Ajukan verifikasi domisili'}
           description={
@@ -124,13 +141,13 @@ async function WargaDashboard() {
         <ModuleCard
           index={3}
           title="Laporan publik"
-          description="Lihat aduan dari warga Surabaya dan pantau penanganannya."
+          description="Lihat aduan dari warga Surabaya dan dukung agar segera diprioritaskan."
           href="/warga/laporan-publik"
           cta="Lihat laporan publik"
         />
       </div>
 
-      <div className="mt-8">
+      <div className="mt-6">
         <ActivationTimeline
           steps={[
             { label: 'Daftar akun SIGAP', done: true },

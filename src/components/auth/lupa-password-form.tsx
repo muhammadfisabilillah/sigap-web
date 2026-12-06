@@ -42,20 +42,26 @@ export function LupaPasswordForm() {
   return (
     <div className="w-full">
       {error ? (
-        <p role="alert" className="mb-5 border-l-2 border-red-500 bg-red-50 px-3.5 py-3 text-sm text-red-800">
+        <p
+          role="alert"
+          className="mb-5 rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-medium text-rose-800"
+        >
           {error}
         </p>
       ) : null}
 
       {success ? (
-        <p role="status" className="mb-5 border-l-2 border-brand bg-green-50 px-3.5 py-3 text-sm text-brand">
+        <p
+          role="status"
+          className="mb-5 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800"
+        >
           {success}
         </p>
       ) : null}
 
       <form onSubmit={handleSubmit} noValidate className="space-y-4">
         <div>
-          <label htmlFor="email" className="mb-1.5 block text-sm font-medium text-ink">
+          <label htmlFor="email" className="mb-1.5 block text-sm font-semibold text-ink">
             Email terdaftar
           </label>
           <input
@@ -71,22 +77,22 @@ export function LupaPasswordForm() {
             }}
             placeholder="nama@email.com"
             disabled={isLoading}
-            className="w-full rounded-md border border-line bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-muted/70 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/15 disabled:bg-paper"
+            className="sigap-input"
           />
         </div>
 
         <button
           type="submit"
           disabled={isLoading}
-          className="w-full cursor-pointer rounded-md bg-brand px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-brand-hover focus:outline-none focus:ring-2 focus:ring-brand/30 disabled:cursor-not-allowed disabled:opacity-60"
+          className="w-full cursor-pointer rounded-full bg-gradient-to-r from-[#0B1E47] to-[#1D4ED8] px-5 py-3 text-sm font-bold text-white shadow-[0_12px_28px_-8px_rgba(29,78,216,0.45)] transition-all hover:-translate-y-0.5 hover:brightness-110 focus:outline-none focus:ring-4 focus:ring-blue-500/20 disabled:cursor-not-allowed disabled:opacity-60"
         >
           {isLoading ? 'Memproses...' : 'Kirim permintaan reset'}
         </button>
       </form>
 
-      <p className="mt-6 text-center text-sm text-muted">
+      <p className="mt-6 text-center text-sm text-secondary">
         Ingat kata sandi?{' '}
-        <Link href="/login" className="font-medium text-brand hover:underline">
+        <Link href="/login" className="font-bold text-brand hover:underline">
           Kembali masuk
         </Link>
       </p>

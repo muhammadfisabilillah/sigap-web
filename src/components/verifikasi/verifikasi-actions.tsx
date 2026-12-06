@@ -41,20 +41,23 @@ export function VerifikasiActions({ id, status }: { id: number; status: string }
   }
 
   if (status !== 'Menunggu') {
-    return <p className="text-xs text-muted">Pengajuan ini sudah diproses.</p>;
+    return <p className="mt-3 text-xs font-medium text-muted">Pengajuan ini sudah diproses.</p>;
   }
 
   return (
-    <div className="mt-4 space-y-3">
+    <div className="mt-4 space-y-3 border-t border-slate-100 pt-4">
       {error ? (
-        <p role="alert" className="border-l-2 border-red-500 bg-red-50 px-3 py-2 text-sm text-red-800">
+        <p
+          role="alert"
+          className="rounded-2xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-sm font-medium text-rose-800"
+        >
           {error}
         </p>
       ) : null}
 
       {mode === 'tolak' ? (
         <div>
-          <label htmlFor={`catatan-${id}`} className="mb-1.5 block text-sm font-medium text-ink">
+          <label htmlFor={`catatan-${id}`} className="mb-1.5 block text-sm font-semibold text-ink">
             Alasan penolakan
           </label>
           <textarea
@@ -64,14 +67,14 @@ export function VerifikasiActions({ id, status }: { id: number; status: string }
             onChange={(event) => setCatatan(event.target.value)}
             placeholder="Contoh: Foto KTP tidak terbaca jelas."
             disabled={isLoading}
-            className="w-full rounded-md border border-line bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-muted/70 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/15 disabled:bg-paper"
+            className="sigap-input"
           />
-          <div className="mt-2 flex flex-wrap gap-2">
+          <div className="mt-3 flex flex-wrap gap-2">
             <button
               type="button"
               onClick={() => submit('Ditolak')}
               disabled={isLoading}
-              className="cursor-pointer rounded-md border border-red-300 px-3.5 py-2 text-sm font-medium text-red-700 hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-60"
+              className="cursor-pointer rounded-full border border-rose-200 bg-rose-50 px-4 py-2 text-xs font-bold text-rose-700 transition-colors hover:bg-rose-100 disabled:cursor-not-allowed disabled:opacity-60 sm:text-sm"
             >
               {isLoading ? 'Memproses...' : 'Tolak pengajuan'}
             </button>
@@ -79,19 +82,19 @@ export function VerifikasiActions({ id, status }: { id: number; status: string }
               type="button"
               onClick={() => setMode('idle')}
               disabled={isLoading}
-              className="cursor-pointer rounded-md border border-line px-3.5 py-2 text-sm font-medium text-muted hover:text-ink disabled:opacity-60"
+              className="cursor-pointer rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-secondary transition-colors hover:bg-slate-50 hover:text-ink disabled:opacity-60 sm:text-sm"
             >
               Batal
             </button>
           </div>
         </div>
       ) : (
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-2.5">
           <button
             type="button"
             onClick={() => submit('Diterima')}
             disabled={isLoading}
-            className="cursor-pointer rounded-md bg-brand px-3.5 py-2 text-sm font-medium text-white hover:bg-brand-hover disabled:cursor-not-allowed disabled:opacity-60"
+            className="cursor-pointer rounded-full bg-gradient-to-r from-[#0B1E47] to-[#1D4ED8] px-5 py-2 text-xs font-bold text-white shadow-sm shadow-blue-900/20 transition-all hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60 sm:text-sm"
           >
             {isLoading ? 'Memproses...' : 'Terima'}
           </button>
@@ -99,7 +102,7 @@ export function VerifikasiActions({ id, status }: { id: number; status: string }
             type="button"
             onClick={() => setMode('tolak')}
             disabled={isLoading}
-            className="cursor-pointer rounded-md border border-line px-3.5 py-2 text-sm font-medium text-muted hover:text-ink disabled:opacity-60"
+            className="cursor-pointer rounded-full border border-slate-200 bg-white px-5 py-2 text-xs font-semibold text-secondary transition-colors hover:border-rose-200 hover:bg-rose-50 hover:text-rose-700 disabled:opacity-60 sm:text-sm"
           >
             Tolak
           </button>

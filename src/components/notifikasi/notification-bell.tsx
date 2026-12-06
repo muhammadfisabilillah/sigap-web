@@ -116,7 +116,7 @@ export function NotificationBell() {
         onClick={() => setOpen((value) => !value)}
         aria-label="Notifikasi"
         aria-expanded={open}
-        className="relative flex h-9 w-9 items-center justify-center rounded-md border border-line text-muted transition-colors hover:border-brand/40 hover:text-ink"
+        className="relative flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-slate-200/80 bg-white/90 text-secondary transition-all hover:border-blue-200 hover:bg-blue-50 hover:text-brand"
       >
         <svg
           xmlns="http://www.w3.org/2000/svg"
@@ -126,28 +126,28 @@ export function NotificationBell() {
           strokeWidth="2"
           strokeLinecap="round"
           strokeLinejoin="round"
-          className="h-5 w-5"
+          className="h-[18px] w-[18px]"
           aria-hidden="true"
         >
           <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
           <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
         </svg>
         {belumDibaca > 0 ? (
-          <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-red-600 px-1 text-[10px] font-bold text-white">
+          <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-rose-600 px-1 text-[10px] font-bold text-white ring-2 ring-white">
             {belumDibaca > 9 ? '9+' : belumDibaca}
           </span>
         ) : null}
       </button>
 
       {open ? (
-        <div className="absolute right-0 z-50 mt-2 w-80 max-w-[calc(100vw-2rem)] overflow-hidden rounded-xl border border-line bg-card shadow-xl">
-          <div className="flex items-center justify-between gap-3 border-b border-line px-4 py-3">
-            <p className="text-sm font-semibold text-ink">Notifikasi</p>
+        <div className="absolute right-0 z-50 mt-3 w-80 max-w-[calc(100vw-2rem)] overflow-hidden rounded-3xl border border-white/90 bg-white/95 shadow-[0_20px_50px_-15px_rgba(15,38,92,0.22)] backdrop-blur-xl">
+          <div className="flex items-center justify-between gap-3 border-b border-slate-100 px-4 py-3.5">
+            <p className="text-sm font-bold text-ink">Notifikasi</p>
             {belumDibaca > 0 ? (
               <button
                 type="button"
                 onClick={tandaiSemuaDibaca}
-                className="text-xs font-medium text-brand hover:underline"
+                className="cursor-pointer rounded-full bg-blue-50 px-2.5 py-1 text-[11px] font-semibold text-brand transition-colors hover:bg-blue-100"
               >
                 Tandai semua dibaca
               </button>
@@ -158,31 +158,31 @@ export function NotificationBell() {
             {preview.length === 0 ? (
               <p className="px-4 py-8 text-center text-sm text-muted">Belum ada notifikasi.</p>
             ) : (
-              <ul className="divide-y divide-line">
+              <ul className="divide-y divide-slate-100">
                 {preview.map((item) => (
                   <li key={item.id}>
                     <button
                       type="button"
                       onClick={() => bukaNotifikasi(item)}
-                      className={`block w-full px-4 py-3 text-left transition-colors hover:bg-brand-soft/50 ${
-                        item.dibaca ? 'bg-card' : 'bg-brand-soft/40'
+                      className={`block w-full cursor-pointer px-4 py-3 text-left transition-colors hover:bg-blue-50/70 ${
+                        item.dibaca ? 'bg-transparent' : 'bg-blue-50/45'
                       }`}
                     >
-                      <span className="flex items-start gap-2">
+                      <span className="flex items-start gap-2.5">
                         <span
                           className={`mt-1.5 h-2 w-2 shrink-0 rounded-full ${
-                            item.dibaca ? 'bg-line' : 'bg-brand'
+                            item.dibaca ? 'bg-slate-200' : 'bg-brand'
                           }`}
                           aria-hidden="true"
                         />
                         <span className="min-w-0">
-                          <span className="block truncate text-sm font-medium text-ink">
+                          <span className="block truncate text-sm font-semibold text-ink">
                             {item.judul}
                           </span>
-                          <span className="mt-0.5 line-clamp-2 block text-xs text-muted">
+                          <span className="mt-0.5 line-clamp-2 block text-xs text-secondary">
                             {item.pesan}
                           </span>
-                          <span className="mt-1 block text-[11px] text-muted/80">
+                          <span className="mt-1 block text-[11px] text-muted">
                             {formatWaktuRelatif(item.createdAt)}
                           </span>
                         </span>
@@ -194,11 +194,11 @@ export function NotificationBell() {
             )}
           </div>
 
-          <div className="border-t border-line px-4 py-2.5">
+          <div className="border-t border-slate-100 bg-slate-50/70 px-4 py-3">
             <Link
               href="/notifikasi"
               onClick={() => setOpen(false)}
-              className="block text-center text-xs font-medium text-brand hover:underline"
+              className="block text-center text-xs font-bold text-brand hover:underline"
             >
               Lihat semua notifikasi
             </Link>

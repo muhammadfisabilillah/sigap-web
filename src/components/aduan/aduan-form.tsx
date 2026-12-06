@@ -339,16 +339,15 @@ export function AduanForm({ kategori, kecamatan, instansi, defaultKecamatanId }:
     }
   }
 
-  const inputClass =
-    'w-full rounded-md border border-line bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-muted/70 transition-colors focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/15 disabled:bg-paper disabled:text-muted';
+  const inputClass = 'sigap-input';
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-5">
       {error ? (
         <p
           role="alert"
           aria-live="polite"
-          className="border-l-2 border-red-500 bg-red-50 px-3.5 py-3 text-sm text-red-800"
+          className="rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-medium text-rose-800"
         >
           {error}
         </p>
@@ -357,15 +356,15 @@ export function AduanForm({ kategori, kecamatan, instansi, defaultKecamatanId }:
       {success ? (
         <p
           role="status"
-          className="border-l-2 border-brand bg-green-50 px-3.5 py-3 text-sm text-brand"
+          className="rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800"
         >
           {success}
         </p>
       ) : null}
 
-      <form onSubmit={handleSubmit} className="space-y-5">
+      <form onSubmit={handleSubmit} className="space-y-6">
         <div>
-          <label htmlFor="judul" className="mb-1.5 block text-sm font-medium text-ink">
+          <label htmlFor="judul" className="mb-1.5 block text-sm font-semibold text-ink">
             Judul aduan
           </label>
           <input
@@ -382,7 +381,7 @@ export function AduanForm({ kategori, kecamatan, instansi, defaultKecamatanId }:
         </div>
 
         <div>
-          <label htmlFor="deskripsi" className="mb-1.5 block text-sm font-medium text-ink">
+          <label htmlFor="deskripsi" className="mb-1.5 block text-sm font-semibold text-ink">
             Deskripsi
           </label>
           <textarea
@@ -396,12 +395,12 @@ export function AduanForm({ kategori, kecamatan, instansi, defaultKecamatanId }:
             disabled={isLoading}
             className={inputClass}
           />
-          <p className="mt-1 text-xs text-muted">Minimal 10 karakter.</p>
+          <p className="mt-1.5 text-xs text-muted">Minimal 10 karakter.</p>
         </div>
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
-            <label htmlFor="kategoriId" className="mb-1.5 block text-sm font-medium text-ink">
+            <label htmlFor="kategoriId" className="mb-1.5 block text-sm font-semibold text-ink">
               Kategori
             </label>
             <select
@@ -423,8 +422,8 @@ export function AduanForm({ kategori, kecamatan, instansi, defaultKecamatanId }:
           </div>
 
           <div>
-            <label htmlFor="instansiId" className="mb-1.5 block text-sm font-medium text-ink">
-              Instansi (opsional)
+            <label htmlFor="instansiId" className="mb-1.5 block text-sm font-semibold text-ink">
+              Instansi <span className="font-normal text-muted">(opsional)</span>
             </label>
             <select
               id="instansiId"
@@ -443,8 +442,8 @@ export function AduanForm({ kategori, kecamatan, instansi, defaultKecamatanId }:
             </select>
           </div>
 
-          <div>
-            <label htmlFor="kecamatanId" className="mb-1.5 block text-sm font-medium text-ink">
+          <div className="sm:col-span-2">
+            <label htmlFor="kecamatanId" className="mb-1.5 block text-sm font-semibold text-ink">
               Kecamatan
             </label>
             <select
@@ -468,26 +467,39 @@ export function AduanForm({ kategori, kecamatan, instansi, defaultKecamatanId }:
           </div>
         </div>
 
-        <fieldset className="border border-line bg-card p-4">
-          <legend className="px-1 text-sm font-medium text-ink">Lokasi aduan</legend>
+        <fieldset className="rounded-2xl border border-blue-100/80 bg-blue-50/50 p-5">
+          <legend className="rounded-full border border-blue-200/70 bg-white px-3 py-0.5 text-xs font-bold uppercase tracking-wider text-brand">
+            Lokasi aduan
+          </legend>
 
-          <div className="mb-3 flex flex-wrap items-center gap-3">
+          <div className="mb-4 flex flex-wrap items-center gap-3">
             <button
               type="button"
               onClick={handleLocate}
               disabled={isLoading || isLocating || isGeocoding}
-              className="cursor-pointer rounded-md border border-brand px-3.5 py-2 text-sm font-medium text-brand hover:bg-brand hover:text-white disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-brand px-4 py-2.5 text-xs font-bold text-white shadow-sm shadow-blue-900/15 transition-all hover:bg-brand-hover disabled:cursor-not-allowed disabled:opacity-60 sm:text-sm"
             >
-              {isLocating ? 'Mendeteksi lokasi...' : 'Ambil lokasi saya'}
+              {isLocating ? (
+                <svg className="h-4 w-4 animate-spin" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+                  <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z" />
+                </svg>
+              ) : (
+                <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                  <circle cx="12" cy="12" r="7" />
+                  <path d="M12 2v3m0 14v3M2 12h3m14 0h3" />
+                </svg>
+              )}
+              <span>{isLocating ? 'Mendeteksi lokasi...' : 'Ambil lokasi saya'}</span>
             </button>
             {latitude && longitude ? (
               <a
                 href={`https://www.google.com/maps?q=${latitude},${longitude}`}
                 target="_blank"
                 rel="noreferrer"
-                className="text-sm text-brand hover:underline"
+                className="inline-flex items-center gap-1 rounded-full border border-blue-200 bg-white px-3.5 py-2 text-xs font-semibold text-brand transition-colors hover:bg-blue-50"
               >
-                Lihat di peta
+                Lihat di peta →
               </a>
             ) : (
               <span className="text-xs text-muted">Izin lokasi akan diminta browser.</span>
@@ -496,7 +508,7 @@ export function AduanForm({ kategori, kecamatan, instansi, defaultKecamatanId }:
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label htmlFor="latitude" className="mb-1.5 block text-sm font-medium text-ink">
+              <label htmlFor="latitude" className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-secondary">
                 Latitude
               </label>
               <input
@@ -513,7 +525,7 @@ export function AduanForm({ kategori, kecamatan, instansi, defaultKecamatanId }:
               />
             </div>
             <div>
-              <label htmlFor="longitude" className="mb-1.5 block text-sm font-medium text-ink">
+              <label htmlFor="longitude" className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-secondary">
                 Longitude
               </label>
               <input
@@ -532,69 +544,100 @@ export function AduanForm({ kategori, kecamatan, instansi, defaultKecamatanId }:
           </div>
 
           {isGeocoding ? (
-            <p role="status" className="mt-3 text-xs text-brand">
+            <p
+              role="status"
+              className="mt-3 inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 text-xs font-semibold text-brand shadow-xs"
+            >
+              <span className="h-2 w-2 animate-pulse rounded-full bg-brand" aria-hidden="true" />
               Mendeteksi kecamatan dari koordinat...
             </p>
           ) : locationInfo ? (
-            <p role="status" className="mt-3 text-xs text-muted">
+            <p
+              role="status"
+              className="mt-3 rounded-xl border border-blue-200/70 bg-white/90 px-3.5 py-2 text-xs font-medium text-secondary"
+            >
               {locationInfo}
             </p>
           ) : null}
 
           <div className="mt-4">
-            <p className="mb-1.5 text-sm font-medium text-ink">Pilih di peta</p>
-            <p className="mb-2 text-xs text-muted">
+            <p className="mb-1 text-sm font-semibold text-ink">Pilih di peta</p>
+            <p className="mb-2.5 text-xs text-muted">
               Klik di peta untuk mengisi koordinat, atau gunakan tombol ambil lokasi di atas.
             </p>
-            <AduanMap
-              points={
-                latitude && longitude
-                  ? [
-                      {
-                        id: 0,
-                        latitude: Number(latitude),
-                        longitude: Number(longitude),
-                        judul: 'Lokasi aduan',
-                        nomorTiket: '-',
-                        kecamatanNama: '-',
-                      },
-                    ]
-                  : []
-              }
-              height={240}
-              onPick={(lat, lng) => {
-                setLatitude(lat.toFixed(6));
-                setLongitude(lng.toFixed(6));
-                setError(null);
-                void syncKecamatan(lat, lng);
-              }}
-            />
+            <div className="overflow-hidden rounded-2xl border border-blue-200/80 shadow-sm">
+              <AduanMap
+                points={
+                  latitude && longitude
+                    ? [
+                        {
+                          id: 0,
+                          latitude: Number(latitude),
+                          longitude: Number(longitude),
+                          judul: 'Lokasi aduan',
+                          nomorTiket: '-',
+                          kecamatanNama: '-',
+                        },
+                      ]
+                    : []
+                }
+                height={240}
+                onPick={(lat, lng) => {
+                  setLatitude(lat.toFixed(6));
+                  setLongitude(lng.toFixed(6));
+                  setError(null);
+                  void syncKecamatan(lat, lng);
+                }}
+              />
+            </div>
           </div>
         </fieldset>
 
         <div>
-          <label htmlFor="foto" className="mb-1.5 block text-sm font-medium text-ink">
+          <label htmlFor="foto" className="mb-1.5 block text-sm font-semibold text-ink">
             Foto bukti
           </label>
-          <input
-            ref={fileInputRef}
-            id="foto"
-            name="foto"
-            type="file"
-            accept="image/jpeg,image/png,image/webp"
-            multiple
-            onChange={handleFilesChange}
-            disabled={isLoading}
-            className="block w-full cursor-pointer rounded-md border border-line bg-white text-sm text-muted file:mr-4 file:cursor-pointer file:border-0 file:bg-paper file:px-4 file:py-2.5 file:text-sm file:font-medium file:text-ink disabled:cursor-not-allowed disabled:opacity-60"
-          />
-          <p className="mt-1 text-xs text-muted">
-            JPG, PNG, atau WebP. Maksimal {MAX_PHOTOS} foto, tiap foto maksimal 5 MB.
-          </p>
+          <label
+            htmlFor="foto"
+            className="flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-blue-200 bg-blue-50/30 p-5 text-center transition-colors hover:border-brand/60 hover:bg-blue-50/60"
+          >
+            <div className="mb-2 flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-50 to-indigo-100 text-brand">
+              <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                <rect width="18" height="18" x="3" y="3" rx="2" ry="2" />
+                <circle cx="9" cy="9" r="2" />
+                <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" />
+              </svg>
+            </div>
+            <span className="text-sm font-semibold text-ink">
+              Pilih hingga {MAX_PHOTOS} foto bukti (JPG, PNG, WebP)
+            </span>
+            <span className="mt-1 text-xs text-muted">
+              Maksimal 5 MB per berkas · Klik area ini untuk memilih foto
+            </span>
+            <input
+              ref={fileInputRef}
+              id="foto"
+              name="foto"
+              type="file"
+              accept="image/jpeg,image/png,image/webp"
+              multiple
+              onChange={handleFilesChange}
+              disabled={isLoading}
+              className="sr-only"
+            />
+          </label>
+
           {files.length > 0 ? (
-            <ul className="mt-2 space-y-1 text-xs text-muted">
+            <ul className="mt-3 space-y-1.5">
               {files.map((file) => (
-                <li key={`${file.name}-${file.size}`}>
-                  {file.name} ({(file.size / 1024 / 1024).toFixed(1)} MB)
+                <li
+                  key={`${file.name}-${file.size}`}
+                  className="flex items-center justify-between rounded-xl border border-blue-100 bg-blue-50/50 px-3.5 py-2 text-xs font-medium text-ink"
+                >
+                  <span className="truncate">{file.name}</span>
+                  <span className="shrink-0 font-mono text-muted">
+                    {(file.size / 1024 / 1024).toFixed(1)} MB
+                  </span>
                 </li>
               ))}
             </ul>
@@ -604,7 +647,7 @@ export function AduanForm({ kategori, kecamatan, instansi, defaultKecamatanId }:
         <button
           type="submit"
           disabled={isLoading}
-          className="w-full cursor-pointer rounded-md bg-brand px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-brand-hover focus:outline-none focus:ring-2 focus:ring-brand/30 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto sm:px-6"
+          className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#0B1E47] to-[#1D4ED8] px-7 py-3.5 text-sm font-bold text-white shadow-[0_12px_28px_-8px_rgba(29,78,216,0.45)] transition-all hover:-translate-y-0.5 hover:brightness-110 focus:outline-none focus:ring-4 focus:ring-blue-500/20 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
         >
           {isLoading ? 'Mengirim aduan...' : 'Kirim aduan'}
         </button>

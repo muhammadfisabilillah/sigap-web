@@ -3,6 +3,8 @@
 import { useRouter } from 'next/navigation';
 import { useRef, useState } from 'react';
 
+import { StatusBadge } from '@/src/components/ui/status-badge';
+
 export type PengajuanDomisili = {
   status: 'Menunggu' | 'Diterima' | 'Ditolak';
   catatan: string | null;
@@ -101,49 +103,58 @@ export function DomisiliForm({ pengajuan }: DomisiliFormProps) {
   }
 
   return (
-    <div className="space-y-4">
-      <div className="border border-line bg-card p-5 sm:p-6">
-        <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
+    <div className="space-y-5">
+      <div className="sigap-glass-card rounded-[28px] p-6">
+        <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <p className="text-xs font-medium text-muted">Status pengajuan</p>
-            <p className="mt-1 text-sm text-muted">
+            <p className="text-xs font-semibold uppercase tracking-wider text-muted">
+              Status pengajuan
+            </p>
+            <p className="mt-1 text-sm font-medium text-secondary">
               {pengajuan
                 ? `Diajukan pada ${formatDate(pengajuan.diajukanPada)}`
                 : 'Belum ada berkas domisili yang diajukan.'}
             </p>
           </div>
-          <p className="text-sm font-semibold text-ink">{meta ? meta.label : 'Belum diajukan'}</p>
+          {pengajuan ? (
+            <StatusBadge
+              status={pengajuan.status}
+              label={meta ? meta.label : pengajuan.status}
+            />
+          ) : (
+            <StatusBadge tone="slate" label="Belum diajukan" />
+          )}
         </div>
 
         {pengajuan?.status === 'Ditolak' ? (
-          <div className="mt-4 border-l-2 border-red-500 bg-red-50 px-4 py-3">
-            <h2 className="text-sm font-semibold text-red-900">Pengajuan ditolak</h2>
-            <p className="mt-1 text-sm text-red-800">
+          <div className="mt-4 rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3.5">
+            <h2 className="text-sm font-bold text-rose-900">Pengajuan ditolak</h2>
+            <p className="mt-1 text-sm text-rose-800">
               {pengajuan.catatan ?? 'Silakan unggah ulang berkas KTP yang lebih jelas.'}
             </p>
           </div>
         ) : null}
 
         {pengajuan?.status === 'Menunggu' ? (
-          <p className="mt-4 border-l-2 border-amber-500 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+          <p className="mt-4 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3.5 text-sm font-medium text-amber-900">
             Berkas Anda sedang ditinjau oleh petugas. Anda tetap dapat mengunggah ulang berkas
             apabila ada perbaikan.
           </p>
         ) : null}
 
         {pengajuan?.status === 'Diterima' ? (
-          <p className="mt-4 border-l-2 border-brand bg-green-50 px-4 py-3 text-sm text-brand">
+          <p className="mt-4 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3.5 text-sm font-medium text-emerald-900">
             Domisili Anda sudah terverifikasi. Akun akan aktif setelah status akun diperbarui oleh
             petugas.
           </p>
         ) : null}
       </div>
 
-      <div className="border border-line bg-card p-5 sm:p-6">
-        <h2 className="text-sm font-semibold text-ink">
+      <div className="sigap-glass-card rounded-[28px] p-6">
+        <h2 className="text-base font-bold tracking-tight text-ink">
           {pengajuan ? 'Unggah ulang berkas KTP' : 'Unggah berkas KTP'}
         </h2>
-        <p className="mt-1 text-sm text-muted">
+        <p className="mt-1 text-sm text-secondary">
           Format JPG, PNG, atau PDF. Ukuran maksimal 2 MB. Pastikan seluruh bagian KTP terbaca
           jelas.
         </p>
@@ -152,7 +163,7 @@ export function DomisiliForm({ pengajuan }: DomisiliFormProps) {
           <p
             role="alert"
             aria-live="polite"
-            className="mt-4 border-l-2 border-red-500 bg-red-50 px-3.5 py-3 text-sm text-red-800"
+            className="mt-4 rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-medium text-rose-800"
           >
             {error}
           </p>
@@ -161,39 +172,58 @@ export function DomisiliForm({ pengajuan }: DomisiliFormProps) {
         {success ? (
           <p
             role="status"
-            className="mt-4 border-l-2 border-brand bg-green-50 px-3.5 py-3 text-sm text-brand"
+            className="mt-4 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800"
           >
             {success}
           </p>
         ) : null}
 
-        <form onSubmit={handleSubmit} className="mt-4 space-y-4">
+        <form onSubmit={handleSubmit} className="mt-5 space-y-5">
           <div>
-            <label htmlFor="file" className="mb-1.5 block text-sm font-medium text-ink">
+            <label htmlFor="file" className="mb-1.5 block text-sm font-semibold text-ink">
               Berkas KTP
             </label>
-            <input
-              ref={inputRef}
-              id="file"
-              name="file"
-              type="file"
-              accept="image/jpeg,image/png,application/pdf"
-              onChange={handleFileChange}
-              disabled={isLoading}
-              className="block w-full cursor-pointer rounded-md border border-line bg-white text-sm text-muted file:mr-4 file:cursor-pointer file:border-0 file:bg-paper file:px-4 file:py-2.5 file:text-sm file:font-medium file:text-ink disabled:cursor-not-allowed disabled:opacity-60"
-            />
-            {file ? (
-              <p className="mt-1.5 text-xs text-muted">
-                Dipilih: <span className="font-medium text-ink">{file.name}</span> (
-                {formatSize(file.size)})
-              </p>
-            ) : null}
+            <label
+              htmlFor="file"
+              className="flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-blue-200 bg-blue-50/35 p-6 text-center transition-colors hover:border-brand/60 hover:bg-blue-50/60"
+            >
+              <div className="mb-2 flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-50 to-indigo-100 text-brand">
+                <svg
+                  className="h-5 w-5"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  aria-hidden="true"
+                >
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="17 8 12 3 7 8" />
+                  <line x1="12" x2="12" y1="3" y2="15" />
+                </svg>
+              </div>
+              <span className="text-sm font-semibold text-ink">
+                {file ? file.name : 'Klik untuk memilih berkas KTP'}
+              </span>
+              <span className="mt-1 text-xs text-muted">
+                {file ? `${formatSize(file.size)} · Siap dikirim` : 'JPG, PNG, atau PDF · Maks. 2 MB'}
+              </span>
+              <input
+                ref={inputRef}
+                id="file"
+                name="file"
+                type="file"
+                accept="image/jpeg,image/png,application/pdf"
+                onChange={handleFileChange}
+                disabled={isLoading}
+                className="sr-only"
+              />
+            </label>
           </div>
 
           <button
             type="submit"
             disabled={isLoading || !file}
-            className="inline-flex cursor-pointer items-center justify-center rounded-md bg-brand px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-brand-hover focus:outline-none focus:ring-2 focus:ring-brand/30 disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex cursor-pointer items-center justify-center rounded-full bg-gradient-to-r from-[#0B1E47] to-[#1D4ED8] px-6 py-3 text-sm font-bold text-white shadow-[0_12px_28px_-8px_rgba(29,78,216,0.45)] transition-all hover:-translate-y-0.5 hover:brightness-110 focus:outline-none focus:ring-4 focus:ring-blue-500/20 disabled:cursor-not-allowed disabled:opacity-60"
           >
             {isLoading ? 'Mengunggah...' : pengajuan ? 'Kirim ulang pengajuan' : 'Kirim pengajuan'}
           </button>
