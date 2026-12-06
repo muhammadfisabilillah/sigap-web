@@ -68,43 +68,60 @@ export function UpvoteButton({
 
   if (!bolehUpvote) {
     return (
-      <span className="inline-flex flex-col items-start gap-1">
-        <span className="text-sm text-muted">
-          Dukungan: {total} · {alasan ?? 'Tidak dapat mendukung aduan ini.'}
-        </span>
+      <div className="flex flex-col items-center gap-2 text-center">
+        <p className="text-4xl font-extrabold tracking-tight text-ink tabular-nums">{total}</p>
+        <p className="text-xs font-medium text-muted">
+          warga mendukung · {alasan ?? 'Tidak dapat mendukung aduan ini.'}
+        </p>
         {alasan?.includes('Profil') ? (
-          <Link href="/warga/profil" className="text-xs font-medium text-brand hover:underline">
+          <Link
+            href="/warga/profil"
+            className="mt-1 inline-flex items-center rounded-full bg-blue-50 px-4 py-1.5 text-xs font-bold text-brand hover:bg-blue-100"
+          >
             Atur kecamatan di Profil
           </Link>
         ) : null}
-      </span>
+      </div>
     );
   }
 
   return (
-    <span className="inline-flex flex-col items-end gap-1">
-      <span className="text-[10px] font-medium uppercase tracking-wider text-muted">
-        Dukungan warga
-      </span>
+    <div className="flex flex-col items-center gap-3 text-center">
+      <div>
+        <p className="text-4xl font-extrabold tracking-tight text-ink tabular-nums">{total}</p>
+        <p className="mt-1 text-xs font-medium text-muted">warga mendukung laporan ini</p>
+      </div>
+
       <button
         type="button"
         onClick={handleToggle}
         disabled={isLoading}
         aria-pressed={sudahUpvote}
-        className={`cursor-pointer rounded-lg border-2 px-4 py-2 text-sm font-bold transition-all ${
+        className={`flex w-full cursor-pointer items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-bold transition-all disabled:cursor-not-allowed disabled:opacity-60 ${
           sudahUpvote
-            ? 'border-brand bg-brand text-white'
-            : 'border-brand/30 bg-brand-soft text-brand hover:border-brand'
-        } disabled:cursor-not-allowed disabled:opacity-60`}
+            ? 'bg-gradient-to-r from-[#0B1E47] to-[#1D4ED8] text-white shadow-md shadow-blue-900/20'
+            : 'border-2 border-navy/15 bg-blue-50/80 text-navy hover:border-brand hover:bg-navy hover:text-white'
+        }`}
       >
-        {isLoading ? 'Memproses...' : sudahUpvote ? 'Didukung' : 'Dukung'} · {total}
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.5"
+          className="h-4 w-4"
+          aria-hidden="true"
+        >
+          <path d="m18 15-6-6-6 6" />
+        </svg>
+        <span>{isLoading ? 'Memproses...' : sudahUpvote ? 'Laporan Didukung' : 'Dukung Laporan'}</span>
       </button>
-      {error ? <span className="text-xs text-red-700">{error}</span> : null}
+
+      {error ? <span className="text-xs font-medium text-rose-700">{error}</span> : null}
       {!error ? (
         <span className="text-xs text-muted">
-          {sudahUpvote ? 'Anda mendukung aduan ini.' : 'Dukung aduan yang menurut Anda penting.'}
+          {sudahUpvote ? 'Terima kasih atas dukungan Anda.' : 'Dukung aduan yang menurut Anda penting.'}
         </span>
       ) : null}
-    </span>
+    </div>
   );
 }

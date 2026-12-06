@@ -42,16 +42,22 @@ async function PetugasVerifikasi() {
           : 'Wilayah kerja belum ditetapkan. Hubungi admin untuk penugasan kecamatan.'
       }
     >
-      <h2 className="mb-3 text-sm font-semibold text-ink">
-        Menunggu verifikasi ({menunggu.length})
-      </h2>
+      <div className="mb-3 flex items-center gap-2.5">
+        <h2 className="text-base font-bold tracking-tight text-ink">Menunggu verifikasi</h2>
+        <span className="rounded-full border border-amber-200 bg-amber-50 px-2.5 py-0.5 text-xs font-bold text-amber-700 tabular-nums">
+          {menunggu.length}
+        </span>
+      </div>
       <VerifikasiList pengajuan={menunggu} />
 
       {selesai.length > 0 ? (
         <>
-          <h2 className="mb-3 mt-8 text-sm font-semibold text-ink">
-            Sudah diproses ({selesai.length})
-          </h2>
+          <div className="mb-3 mt-8 flex items-center gap-2.5">
+            <h2 className="text-base font-bold tracking-tight text-ink">Sudah diproses</h2>
+            <span className="rounded-full border border-slate-200 bg-slate-100 px-2.5 py-0.5 text-xs font-bold text-secondary tabular-nums">
+              {selesai.length}
+            </span>
+          </div>
           <VerifikasiList pengajuan={selesai} />
         </>
       ) : null}

@@ -36,10 +36,15 @@ async function DetailAduan({ params }: { params: Promise<{ id: string }> }) {
   if (!row) {
     return (
       <DashboardShell user={user} title="Detail Aduan" subtitle="Aduan tidak ditemukan.">
-        <p className="text-sm text-muted">Aduan dengan ID tersebut tidak ditemukan.</p>
-        <Link href="/warga/aduan" className="mt-3 inline-block text-sm font-medium text-brand hover:underline">
-          Kembali ke Aduan Saya
-        </Link>
+        <div className="sigap-glass-card rounded-[28px] p-8 text-center">
+          <p className="text-sm text-muted">Aduan dengan ID tersebut tidak ditemukan.</p>
+          <Link
+            href="/warga/aduan"
+            className="mt-4 inline-flex rounded-full bg-brand px-5 py-2.5 text-sm font-bold text-white hover:bg-brand-hover"
+          >
+            Kembali ke Aduan Saya
+          </Link>
+        </div>
       </DashboardShell>
     );
   }
@@ -53,7 +58,10 @@ async function DetailAduan({ params }: { params: Promise<{ id: string }> }) {
       title={item.judul}
       subtitle={`${item.nomorTiket} · Kec. ${item.kecamatanNama} · ${item.kategoriNama}`}
     >
-      <Link href="/warga/aduan" className="mb-5 inline-block text-sm font-medium text-brand hover:underline">
+      <Link
+        href="/warga/aduan"
+        className="mb-5 inline-flex items-center gap-1.5 rounded-full border border-white/85 bg-white/85 px-4 py-2 text-xs font-bold text-brand shadow-xs backdrop-blur-md transition-colors hover:bg-blue-50"
+      >
         ← Kembali ke Aduan Saya
       </Link>
 

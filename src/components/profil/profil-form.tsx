@@ -59,25 +59,30 @@ export function ProfilForm({
     }
   }
 
-  const inputClass =
-    'w-full rounded-md border border-line bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-muted/70 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/15 disabled:bg-paper';
+  const inputClass = 'sigap-input';
 
   return (
     <div>
       {error ? (
-        <p role="alert" className="mb-4 border-l-2 border-red-500 bg-red-50 px-3.5 py-3 text-sm text-red-800">
+        <p
+          role="alert"
+          className="mb-4 rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-medium text-rose-800"
+        >
           {error}
         </p>
       ) : null}
       {success ? (
-        <p role="status" className="mb-4 border-l-2 border-brand bg-green-50 px-3.5 py-3 text-sm text-brand">
+        <p
+          role="status"
+          className="mb-4 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800"
+        >
           {success}
         </p>
       ) : null}
 
-      <form onSubmit={handleSubmit} className="space-y-4">
+      <form onSubmit={handleSubmit} className="space-y-5">
         <div>
-          <label htmlFor="kecamatanId" className="mb-1.5 block text-sm font-medium text-ink">
+          <label htmlFor="kecamatanId" className="mb-1.5 block text-sm font-semibold text-ink">
             Kecamatan
           </label>
           <select
@@ -138,7 +143,7 @@ export function ProfilForm({
         <button
           type="submit"
           disabled={isLoading}
-          className="cursor-pointer rounded-md bg-brand px-4 py-2.5 text-sm font-medium text-white hover:bg-brand-hover disabled:cursor-not-allowed disabled:opacity-60"
+          className="cursor-pointer rounded-full bg-gradient-to-r from-[#0B1E47] to-[#1D4ED8] px-6 py-3 text-sm font-bold text-white shadow-[0_12px_28px_-8px_rgba(29,78,216,0.45)] transition-all hover:-translate-y-0.5 hover:brightness-110 focus:outline-none focus:ring-4 focus:ring-blue-500/20 disabled:cursor-not-allowed disabled:opacity-60"
         >
           {isLoading ? 'Memproses...' : 'Simpan profil'}
         </button>

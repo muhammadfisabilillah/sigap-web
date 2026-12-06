@@ -73,10 +73,10 @@ export function NotificationList({
   }
 
   return (
-    <div className="border border-line bg-card">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-5 py-4">
+    <div className="sigap-glass-card overflow-hidden rounded-[28px]">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-6 py-5">
         <div>
-          <p className="text-sm font-semibold text-ink">
+          <p className="text-base font-bold tracking-tight text-ink">
             {belumDibaca > 0
               ? `${belumDibaca} notifikasi belum dibaca`
               : 'Semua notifikasi sudah dibaca'}
@@ -85,12 +85,12 @@ export function NotificationList({
             Pemberitahuan perubahan status aduan dan verifikasi domisili Anda.
           </p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
             onClick={muat}
             disabled={loading}
-            className="rounded-md border border-line px-3 py-2 text-xs font-medium text-muted transition-colors hover:text-ink disabled:opacity-60"
+            className="cursor-pointer rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-secondary transition-colors hover:bg-slate-50 hover:text-ink disabled:opacity-60"
           >
             {loading ? 'Memuat...' : 'Muat ulang'}
           </button>
@@ -98,7 +98,7 @@ export function NotificationList({
             <button
               type="button"
               onClick={tandaiSemuaDibaca}
-              className="rounded-md bg-brand px-3 py-2 text-xs font-medium text-white transition-colors hover:bg-brand-hover"
+              className="cursor-pointer rounded-full bg-gradient-to-r from-[#0B1E47] to-[#1D4ED8] px-4 py-2 text-xs font-bold text-white shadow-sm shadow-blue-900/20 transition-all hover:brightness-110"
             >
               Tandai semua dibaca
             </button>
@@ -107,52 +107,54 @@ export function NotificationList({
       </div>
 
       {items.length === 0 ? (
-        <p className="px-5 py-12 text-center text-sm text-muted">
+        <p className="px-6 py-14 text-center text-sm text-muted">
           Belum ada notifikasi. Notifikasi akan muncul saat aduan atau pengajuan domisili Anda
           diperbarui.
         </p>
       ) : (
-        <ul className="divide-y divide-line">
+        <ul className="divide-y divide-slate-100 p-3">
           {items.map((item) => (
             <li
               key={item.id}
-              className={`px-5 py-4 ${item.dibaca ? 'bg-card' : 'bg-brand-soft/30'}`}
+              className={`rounded-2xl px-4 py-4 transition-colors ${
+                item.dibaca ? 'bg-transparent hover:bg-slate-50/70' : 'bg-blue-50/50'
+              }`}
             >
               <div className="flex items-start gap-3">
                 <span
-                  className={`mt-1.5 h-2 w-2 shrink-0 rounded-full ${
-                    item.dibaca ? 'bg-line' : 'bg-brand'
+                  className={`mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full ${
+                    item.dibaca ? 'bg-slate-200' : 'bg-brand ring-4 ring-blue-100'
                   }`}
                   aria-hidden="true"
                 />
                 <div className="min-w-0 flex-1">
-                  <div className="flex items-start justify-between gap-3">
+                  <div className="flex flex-wrap items-start justify-between gap-2">
                     <p
                       className={`text-sm ${
-                        item.dibaca ? 'font-medium text-ink' : 'font-semibold text-ink'
+                        item.dibaca ? 'font-semibold text-ink' : 'font-bold text-ink'
                       }`}
                     >
                       {item.judul}
                     </p>
-                    <span className="shrink-0 text-[11px] text-muted" suppressHydrationWarning>
+                    <span className="shrink-0 rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-medium text-muted" suppressHydrationWarning>
                       {formatWaktuRelatif(item.createdAt)}
                     </span>
                   </div>
-                  <p className="mt-1 text-sm text-muted">{item.pesan}</p>
-                  <div className="mt-2 flex flex-wrap items-center gap-3">
+                  <p className="mt-1 text-sm leading-relaxed text-secondary">{item.pesan}</p>
+                  <div className="mt-3 flex flex-wrap items-center gap-2.5">
                     {item.aduanId ? (
                       <Link
                         href={pathDetailAduan(role, item.aduanId)}
-                        className="text-xs font-medium text-brand hover:underline"
+                        className="rounded-full bg-blue-50 px-3.5 py-1 text-xs font-bold text-brand transition-colors hover:bg-blue-100"
                       >
-                        Lihat detail aduan
+                        Lihat detail aduan →
                       </Link>
                     ) : null}
                     {!item.dibaca ? (
                       <button
                         type="button"
                         onClick={() => tandaiDibaca(item.id)}
-                        className="text-xs font-medium text-muted hover:text-ink hover:underline"
+                        className="cursor-pointer rounded-full border border-slate-200 bg-white px-3.5 py-1 text-xs font-semibold text-secondary transition-colors hover:text-ink"
                       >
                         Tandai dibaca
                       </button>

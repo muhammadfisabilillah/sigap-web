@@ -38,7 +38,7 @@ export function InstallPrompt() {
     <button
       type="button"
       onClick={handleInstall}
-      className="cursor-pointer rounded-md border border-line bg-card px-3.5 py-2 text-sm font-medium text-ink hover:border-brand/40"
+      className="cursor-pointer rounded-full border border-white/25 bg-white/10 px-4 py-2 text-xs font-semibold text-white backdrop-blur-md transition-all hover:bg-white/20"
     >
       Pasang aplikasi SIGAP
     </button>

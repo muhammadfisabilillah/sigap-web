@@ -77,10 +77,10 @@ export function AduanMap({
 
       const icon = L.divIcon({
         className: 'sigap-map-dot',
-        html: '<span style="display:block;width:14px;height:14px;border-radius:9999px;background:#0f3d2e;border:3px solid #ffffff;box-shadow:0 1px 4px rgba(0,0,0,0.4)"></span>',
-        iconSize: [14, 14],
-        iconAnchor: [7, 7],
-        popupAnchor: [0, -8],
+        html: '<span style="display:block;width:16px;height:16px;border-radius:9999px;background:#1d4ed8;border:3px solid #ffffff;box-shadow:0 2px 8px rgba(11,30,71,0.45)"></span>',
+        iconSize: [16, 16],
+        iconAnchor: [8, 8],
+        popupAnchor: [0, -9],
       });
 
       for (const point of valid) {
@@ -122,7 +122,7 @@ export function AduanMap({
     <div
       ref={containerRef}
       style={{ height }}
-      className={`z-0 w-full border border-line ${className}`}
+      className={`z-0 w-full overflow-hidden rounded-2xl border border-blue-100/90 shadow-sm ${className}`}
       aria-label="Peta lokasi aduan"
     />
   );
