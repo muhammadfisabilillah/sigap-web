@@ -123,9 +123,10 @@ body {
    Mencegah peta Leaflet abu-abu / ubin (tile) tidak muncul karena reset CSS
    ========================================================================== */
 .leaflet-container {
-  width: 100% !important;
-  height: 100% !important;
+  width: 100%;
+  height: 100%;
   font-family: inherit;
+  z-index: 0;
 }
 
 .leaflet-container img {
