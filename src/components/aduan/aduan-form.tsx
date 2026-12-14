@@ -565,31 +565,32 @@ export function AduanForm({ kategori, kecamatan, instansi, defaultKecamatanId }:
             <p className="mb-2.5 text-xs text-muted">
               Klik di peta untuk mengisi koordinat, atau gunakan tombol ambil lokasi di atas.
             </p>
-            <div className="overflow-hidden rounded-2xl border border-blue-200/80 shadow-sm">
-              <AduanMap
-                points={
-                  latitude && longitude
-                    ? [
-                        {
-                          id: 0,
-                          latitude: Number(latitude),
-                          longitude: Number(longitude),
-                          judul: 'Lokasi aduan',
-                          nomorTiket: '-',
-                          kecamatanNama: '-',
-                        },
-                      ]
-                    : []
-                }
-                height={240}
-                onPick={(lat, lng) => {
-                  setLatitude(lat.toFixed(6));
-                  setLongitude(lng.toFixed(6));
-                  setError(null);
-                  void syncKecamatan(lat, lng);
-                }}
-              />
-            </div>
+            <AduanMap
+              points={
+                latitude &&
+                longitude &&
+                Number.isFinite(Number(latitude)) &&
+                Number.isFinite(Number(longitude))
+                  ? [
+                      {
+                        id: 0,
+                        latitude: Number(latitude),
+                        longitude: Number(longitude),
+                        judul: 'Lokasi aduan',
+                        nomorTiket: '-',
+                        kecamatanNama: '-',
+                      },
+                    ]
+                  : []
+              }
+              height={260}
+              onPick={(lat, lng) => {
+                setLatitude(lat.toFixed(6));
+                setLongitude(lng.toFixed(6));
+                setError(null);
+                void syncKecamatan(lat, lng);
+              }}
+            />
           </div>
         </fieldset>
 

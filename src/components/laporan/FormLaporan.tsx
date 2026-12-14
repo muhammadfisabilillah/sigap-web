@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useRef, useCallback } from "react";
 import type { Map as LeafletMap, Marker as LeafletMarker } from "leaflet";
 import "leaflet/dist/leaflet.css";
+import { attachBaseTileLayer } from "@/src/components/map/tile-layer";
 
 // ============================================================================
 // Types
@@ -236,11 +237,8 @@ export function FormLaporan() {
 
         mapInstanceRef.current = map;
 
-        // Tile layer OpenStreetMap (Format URL resmi /{z}/{x}/{y}.png)
-        L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-          attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
-          maxZoom: 19,
-        }).addTo(map);
+        // Tile layer OpenStreetMap standar (atau CARTO jika NEXT_PUBLIC_CARTO_API_KEY tersedia)
+        attachBaseTileLayer(L, map);
 
         // Paksa hitung ulang ukuran container agar tile langsung ter-render (tidak abu-abu)
         setTimeout(() => {
@@ -563,7 +561,7 @@ export function FormLaporan() {
           {/* =============================================================== */}
           {/* PETA KECIL LEAFLET INTERAKTIF                                   */}
           {/* =============================================================== */}
-          <div className="relative rounded-2xl overflow-hidden border border-slate-300 shadow-md bg-slate-100">
+          <div className="relative z-0 rounded-2xl overflow-hidden border border-slate-300 shadow-md bg-slate-100">
             {/* Style inline untuk memastikan tile gambar Leaflet tidak terpotong CSS global */}
             <style>{`
               .leaflet-tile {

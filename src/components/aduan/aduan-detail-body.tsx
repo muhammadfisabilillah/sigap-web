@@ -40,6 +40,9 @@ export function AduanDetailBody({
   const riwayatTerurut = riwayat
     .slice()
     .sort((a, b) => (a.createdAt < b.createdAt ? -1 : 1));
+  const lat = Number(item.latitude);
+  const lng = Number(item.longitude);
+  const hasCoords = Number.isFinite(lat) && Number.isFinite(lng);
 
   return (
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
@@ -118,16 +121,18 @@ export function AduanDetailBody({
               <div className="rounded-2xl border border-slate-200/70 bg-slate-50/70 p-4">
                 <p className="text-xs font-semibold text-muted">Wilayah & Koordinat</p>
                 <p className="mt-1 font-mono text-xs font-semibold text-ink sm:text-sm">
-                  {item.latitude.toFixed(6)}, {item.longitude.toFixed(6)}
+                  {hasCoords ? `${lat.toFixed(6)}, ${lng.toFixed(6)}` : 'Koordinat belum tersedia'}
                 </p>
-                <a
-                  href={`https://www.google.com/maps?q=${item.latitude},${item.longitude}`}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="mt-1.5 inline-flex items-center gap-1 text-xs font-bold text-brand hover:underline"
-                >
-                  Buka di Google Maps →
-                </a>
+                {hasCoords ? (
+                  <a
+                    href={`https://www.google.com/maps?q=${lat},${lng}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="mt-1.5 inline-flex items-center gap-1 text-xs font-bold text-brand hover:underline"
+                  >
+                    Buka di Google Maps →
+                  </a>
+                ) : null}
               </div>
             </div>
           </div>
@@ -144,17 +149,21 @@ export function AduanDetailBody({
             </span>
           </div>
           <AduanMap
-            points={[
-              {
-                id: item.id,
-                latitude: item.latitude,
-                longitude: item.longitude,
-                judul: item.judul,
-                nomorTiket: item.nomorTiket,
-                kecamatanNama: item.kecamatanNama,
-              },
-            ]}
-            height={280}
+            points={
+              hasCoords
+                ? [
+                    {
+                      id: item.id,
+                      latitude: lat,
+                      longitude: lng,
+                      judul: item.judul,
+                      nomorTiket: item.nomorTiket,
+                      kecamatanNama: item.kecamatanNama,
+                    },
+                  ]
+                : []
+            }
+            height={300}
           />
         </section>
 
