@@ -82,6 +82,7 @@ export async function POST(
     }
 
     let instansiId: number | null | undefined;
+    let instansiNama: string | null = null;
     if (body.instansiId !== undefined && body.instansiId !== null) {
       instansiId = Number(body.instansiId);
       if (!Number.isInteger(instansiId) || instansiId <= 0) {
@@ -91,6 +92,26 @@ export async function POST(
       if (!instansi) {
         return NextResponse.json({ ok: false, error: 'Instansi tidak ditemukan' }, { status: 422 });
       }
+      instansiNama = instansi.nama;
+    }
+
+    let catatanFinal = catatan;
+    let pesanNotifikasi = catatan
+      ? `Status aduan Anda kini: ${status}. Catatan: ${catatan}`
+      : `Status aduan Anda kini: ${status}.`;
+
+    if (status === 'DiteruskanKecamatan') {
+      const kecamatan = await db.orm.public.Kecamatan.first({ id: aduan.kecamatanId });
+      const targetKecamatan = kecamatan ? `Kecamatan ${kecamatan.nama}` : 'kecamatan terkait';
+      const targetLengkap = instansiNama
+        ? `${targetKecamatan} (${instansiNama})`
+        : targetKecamatan;
+      catatanFinal = catatan
+        ? `Diteruskan ke ${targetLengkap}. ${catatan}`
+        : `Diteruskan ke ${targetLengkap}.`;
+      pesanNotifikasi = catatan
+        ? `Aduan Anda telah diteruskan ke ${targetLengkap}. Catatan: ${catatan}`
+        : `Aduan Anda telah diteruskan ke ${targetLengkap} untuk ditindaklanjuti.`;
     }
 
     await db.orm.public.Aduan.where({ id: aduanId }).update({
@@ -102,7 +123,7 @@ export async function POST(
       aduanId,
       status: STATUS_ADUAN_TO_RIWAYAT[status],
       statusAduan: status,
-      catatan: catatan || null,
+      catatan: catatanFinal || null,
       olehId: viewer.id,
     });
 
@@ -110,9 +131,7 @@ export async function POST(
       userId: aduan.pelaporId,
       aduanId,
       judul: `Status aduan ${aduan.nomorTiket} diperbarui`,
-      pesan: catatan
-        ? `Status aduan Anda kini: ${status}. Catatan: ${catatan}`
-        : `Status aduan Anda kini: ${status}.`,
+      pesan: pesanNotifikasi,
       dibaca: false,
     });
 

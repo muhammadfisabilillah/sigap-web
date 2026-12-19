@@ -1,8 +1,12 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AduanMap } from '@/src/components/map/aduan-map';
+import {
+  SimilarAduanModal,
+  type AduanSerupaItem,
+} from '@/src/components/aduan/similar-aduan-modal';
 
 type Option = { id: number; nama: string };
 
@@ -105,6 +109,9 @@ export function AduanForm({ kategori, kecamatan, instansi, defaultKecamatanId }:
   const router = useRouter();
   const fileInputRef = useRef<HTMLInputElement>(null);
   const geocodeRequestRef = useRef(0);
+  const similarRequestRef = useRef(0);
+  const bypassSimilarRef = useRef(false);
+  const dismissedSignatureRef = useRef('');
 
   const [judul, setJudul] = useState('');
   const [deskripsi, setDeskripsi] = useState('');
@@ -122,6 +129,78 @@ export function AduanForm({ kategori, kecamatan, instansi, defaultKecamatanId }:
   const [locationInfo, setLocationInfo] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
+  const [similarAduan, setSimilarAduan] = useState<AduanSerupaItem[]>([]);
+  const [showSimilarModal, setShowSimilarModal] = useState(false);
+  const [similarFromSubmit, setSimilarFromSubmit] = useState(false);
+
+  async function cekAduanSerupa(params: {
+    lat: string;
+    lng: string;
+    kategoriId: string;
+    kecamatanId: string;
+    judul: string;
+  }): Promise<AduanSerupaItem[]> {
+    const query = new URLSearchParams();
+    if (params.lat && params.lng) {
+      query.set('lat', params.lat);
+      query.set('lng', params.lng);
+    }
+    if (params.kategoriId) query.set('kategoriId', params.kategoriId);
+    if (params.kecamatanId) query.set('kecamatanId', params.kecamatanId);
+    if (params.judul.trim()) query.set('judul', params.judul.trim());
+
+    const response = await fetch(`/api/aduan/serupa?${query.toString()}`, {
+      cache: 'no-store',
+    });
+    const data = (await response.json().catch(() => null)) as
+      | { ok?: boolean; serupa?: AduanSerupaItem[] }
+      | null;
+    if (!response.ok || !data?.ok || !Array.isArray(data.serupa)) return [];
+    return data.serupa;
+  }
+
+  useEffect(() => {
+    const hasCoords =
+      latitude !== '' &&
+      longitude !== '' &&
+      Number.isFinite(Number(latitude)) &&
+      Number.isFinite(Number(longitude));
+    const hasCriteria = judul.trim().length >= 5 && (Boolean(kategoriId) || Boolean(kecamatanId));
+
+    if (!hasCoords && !hasCriteria) {
+      return;
+    }
+
+    const requestId = ++similarRequestRef.current;
+    const timer = window.setTimeout(async () => {
+      try {
+        const hasil = await cekAduanSerupa({
+          lat: latitude,
+          lng: longitude,
+          kategoriId,
+          kecamatanId,
+          judul,
+        });
+        if (requestId !== similarRequestRef.current) return;
+        setSimilarAduan(hasil);
+        const signature = hasil.map((item) => item.id).join(',');
+        if (
+          hasil.length > 0 &&
+          signature !== dismissedSignatureRef.current &&
+          !bypassSimilarRef.current
+        ) {
+          setSimilarFromSubmit(false);
+          setShowSimilarModal(true);
+        }
+      } catch {
+        // Abaikan kegagalan deteksi pasif agar tidak mengganggu pengisian form.
+      }
+    }, 600);
+
+    return () => {
+      window.clearTimeout(timer);
+    };
+  }, [latitude, longitude, kategoriId, kecamatanId, judul]);
 
   function handleFilesChange(event: React.ChangeEvent<HTMLInputElement>) {
     setError(null);
@@ -272,35 +351,7 @@ export function AduanForm({ kategori, kecamatan, instansi, defaultKecamatanId }:
     );
   }
 
-  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    if (isLoading) return;
-
-    if (judul.trim().length < 5) {
-      setError('Judul minimal 5 karakter.');
-      return;
-    }
-    if (deskripsi.trim().length < 10) {
-      setError('Deskripsi minimal 10 karakter.');
-      return;
-    }
-    if (!kategoriId) {
-      setError('Pilih kategori aduan.');
-      return;
-    }
-    if (!kecamatanId) {
-      setError('Pilih kecamatan.');
-      return;
-    }
-    if (!latitude || !longitude) {
-      setError('Lokasi aduan wajib diisi. Gunakan tombol ambil lokasi atau isi manual.');
-      return;
-    }
-    if (files.length === 0) {
-      setError('Lampirkan minimal 1 foto aduan.');
-      return;
-    }
-
+  async function kirimAduan() {
     setError(null);
     setSuccess(null);
     setIsLoading(true);
@@ -336,7 +387,57 @@ export function AduanForm({ kategori, kecamatan, instansi, defaultKecamatanId }:
       setError('Koneksi ke server gagal. Periksa jaringan Anda dan coba lagi.');
     } finally {
       setIsLoading(false);
+      bypassSimilarRef.current = false;
     }
+  }
+
+  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (isLoading) return;
+
+    if (judul.trim().length < 5) {
+      setError('Judul minimal 5 karakter.');
+      return;
+    }
+    if (deskripsi.trim().length < 10) {
+      setError('Deskripsi minimal 10 karakter.');
+      return;
+    }
+    if (!kategoriId) {
+      setError('Pilih kategori aduan.');
+      return;
+    }
+    if (!kecamatanId) {
+      setError('Pilih kecamatan.');
+      return;
+    }
+    if (!latitude || !longitude) {
+      setError('Lokasi aduan wajib diisi. Gunakan tombol ambil lokasi atau isi manual.');
+      return;
+    }
+    if (files.length === 0) {
+      setError('Lampirkan minimal 1 foto aduan.');
+      return;
+    }
+
+    if (!bypassSimilarRef.current) {
+      const hasil = await cekAduanSerupa({
+        lat: latitude,
+        lng: longitude,
+        kategoriId,
+        kecamatanId,
+        judul,
+      }).catch(() => [] as AduanSerupaItem[]);
+
+      if (hasil.length > 0) {
+        setSimilarAduan(hasil);
+        setSimilarFromSubmit(true);
+        setShowSimilarModal(true);
+        return;
+      }
+    }
+
+    await kirimAduan();
   }
 
   const inputClass = 'sigap-input';
@@ -645,6 +746,25 @@ export function AduanForm({ kategori, kecamatan, instansi, defaultKecamatanId }:
           ) : null}
         </div>
 
+        {similarAduan.length > 0 && !showSimilarModal ? (
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-amber-200 bg-amber-50/90 px-4 py-3 text-xs text-amber-900 sm:text-sm">
+            <p className="font-medium">
+              Ditemukan <strong>{similarAduan.length}</strong> aduan serupa di sekitar lokasi ini.
+              Anda dapat mendukung aduan yang sudah ada.
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                setSimilarFromSubmit(false);
+                setShowSimilarModal(true);
+              }}
+              className="cursor-pointer rounded-full bg-amber-600 px-3.5 py-1.5 text-xs font-bold text-white hover:bg-amber-700"
+            >
+              Lihat aduan serupa
+            </button>
+          </div>
+        ) : null}
+
         <button
           type="submit"
           disabled={isLoading}
@@ -653,6 +773,35 @@ export function AduanForm({ kategori, kecamatan, instansi, defaultKecamatanId }:
           {isLoading ? 'Mengirim aduan...' : 'Kirim aduan'}
         </button>
       </form>
+
+      {showSimilarModal && similarAduan.length > 0 ? (
+        <SimilarAduanModal
+          items={similarAduan}
+          isFromSubmit={similarFromSubmit}
+          onClose={() => {
+            dismissedSignatureRef.current = similarAduan.map((item) => item.id).join(',');
+            setShowSimilarModal(false);
+            setSimilarFromSubmit(false);
+          }}
+          onContinueCreate={() => {
+            dismissedSignatureRef.current = similarAduan.map((item) => item.id).join(',');
+            bypassSimilarRef.current = true;
+            const shouldSubmit = similarFromSubmit;
+            setShowSimilarModal(false);
+            setSimilarFromSubmit(false);
+            if (shouldSubmit) {
+              void kirimAduan();
+            }
+          }}
+          onItemUpdated={(aduanId, sudahUpvote, totalUpvote) => {
+            setSimilarAduan((prev) =>
+              prev.map((item) =>
+                item.id === aduanId ? { ...item, sudahUpvote, totalUpvote } : item,
+              ),
+            );
+          }}
+        />
+      ) : null}
     </div>
   );
 }

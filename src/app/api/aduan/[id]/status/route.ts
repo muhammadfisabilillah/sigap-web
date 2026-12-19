@@ -25,7 +25,9 @@ export async function GET(
 
     const bolehLihat =
       viewer.role === 'Admin' ||
-      (viewer.role === 'Petugas' && viewer.kecamatanId === aduan.kecamatanId) ||
+      (viewer.role === 'Petugas' &&
+        viewer.kecamatanId != null &&
+        viewer.kecamatanId === aduan.kecamatanId) ||
       (viewer.role === 'Warga' && viewer.id === aduan.pelaporId);
 
     if (!bolehLihat) {
