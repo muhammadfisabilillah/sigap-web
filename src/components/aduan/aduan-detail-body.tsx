@@ -119,6 +119,20 @@ export function AduanDetailBody({
                 <p className="mt-1 text-sm font-semibold text-ink">{formatTanggal(item.createdAt)}</p>
               </div>
               <div className="rounded-2xl border border-slate-200/70 bg-slate-50/70 p-4">
+                <p className="text-xs font-semibold text-muted">Kecamatan & Tujuan</p>
+                <p className="mt-1 text-sm font-semibold text-ink">
+                  Kecamatan {item.kecamatanNama}
+                </p>
+                {item.status === 'DiteruskanKecamatan' ||
+                item.status === 'MenungguTinjauan' ||
+                item.instansiNama ? (
+                  <p className="mt-1 text-xs font-medium text-amber-800">
+                    Diteruskan ke Kecamatan {item.kecamatanNama}
+                    {item.instansiNama ? ` (${item.instansiNama})` : ''}
+                  </p>
+                ) : null}
+              </div>
+              <div className="rounded-2xl border border-slate-200/70 bg-slate-50/70 p-4 sm:col-span-2">
                 <p className="text-xs font-semibold text-muted">Wilayah & Koordinat</p>
                 <p className="mt-1 font-mono text-xs font-semibold text-ink sm:text-sm">
                   {hasCoords ? `${lat.toFixed(6)}, ${lng.toFixed(6)}` : 'Koordinat belum tersedia'}

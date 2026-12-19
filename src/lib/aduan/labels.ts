@@ -28,6 +28,7 @@ export type AduanItem = {
   createdAt: string;
   kategoriNama: string;
   kecamatanNama: string;
+  instansiNama?: string | null;
   fotoUrls: string[];
 };
 

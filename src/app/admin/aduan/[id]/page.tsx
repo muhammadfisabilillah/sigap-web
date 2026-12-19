@@ -84,7 +84,14 @@ async function AdminDetailAduan({ params }: { params: Promise<{ id: string }> })
               Aduan ini sudah selesai dan tidak dapat diubah lagi.
             </p>
           ) : (
-            <AdminStatusForm aduanId={item.id} currentStatus={item.status} instansi={instansi} />
+            <AdminStatusForm
+              key={`${item.id}-${item.status}`}
+              aduanId={item.id}
+              currentStatus={item.status}
+              kecamatanNama={item.kecamatanNama}
+              instansiNama={item.instansiNama}
+              instansi={instansi}
+            />
           )
         }
       />

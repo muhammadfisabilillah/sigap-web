@@ -9,10 +9,14 @@ type InstansiOption = { id: number; nama: string };
 export function AdminStatusForm({
   aduanId,
   currentStatus,
+  kecamatanNama,
+  instansiNama,
   instansi,
 }: {
   aduanId: number;
   currentStatus: string;
+  kecamatanNama: string;
+  instansiNama?: string | null;
   instansi: InstansiOption[];
 }) {
   const router = useRouter();
@@ -24,21 +28,35 @@ export function AdminStatusForm({
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
 
-  const aksiAktif = aksi.find((item) => item.value === status);
+  const effectiveStatus = aksi.some((item) => item.value === status)
+    ? status
+    : (aksi[0]?.value ?? '');
+  const aksiAktif = aksi.find((item) => item.value === effectiveStatus);
 
-  if (aksi.length === 0 || !status) {
+  if (aksi.length === 0 || !effectiveStatus) {
     return (
-      <p className="text-sm text-muted">
-        {currentStatus === 'DiteruskanKecamatan'
-          ? 'Aduan sedang ditangani petugas kecamatan. Anda dapat menetapkan status selesai setelah petugas mengirim hasil tinjauan.'
-          : 'Tidak ada tindakan Admin yang tersedia untuk status aduan saat ini.'}
-      </p>
+      <div className="space-y-2 text-sm text-muted">
+        {currentStatus === 'DiteruskanKecamatan' ? (
+          <>
+            <p className="font-semibold text-ink">
+              Diteruskan ke: Kecamatan {kecamatanNama}
+              {instansiNama ? ` (${instansiNama})` : ''}
+            </p>
+            <p>
+              Aduan sedang ditangani petugas Kecamatan {kecamatanNama}. Anda dapat menetapkan
+              status selesai setelah petugas mengirim hasil tinjauan.
+            </p>
+          </>
+        ) : (
+          <p>Tidak ada tindakan Admin yang tersedia untuk status aduan saat ini.</p>
+        )}
+      </div>
     );
   }
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (isLoading || !status) return;
+    if (isLoading || !effectiveStatus) return;
     if (aksiAktif?.butuhCatatan && catatan.trim().length < 5) {
       setError('Catatan penolakan wajib diisi (minimal 5 karakter).');
       return;
@@ -52,7 +70,7 @@ export function AdminStatusForm({
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          status,
+          status: effectiveStatus,
           catatan: catatan.trim() || undefined,
           instansiId: instansiId ? Number(instansiId) : undefined,
         }),
@@ -65,6 +83,8 @@ export function AdminStatusForm({
         return;
       }
       setSuccess(data.message ?? 'Status aduan diperbarui.');
+      setCatatan('');
+      setInstansiId('');
       router.refresh();
     } catch {
       setError('Koneksi ke server gagal. Coba lagi.');
@@ -101,19 +121,23 @@ export function AdminStatusForm({
           </label>
           <select
             id="status"
-            value={status}
+            value={effectiveStatus}
             onChange={(event) => setStatus(event.target.value as StatusAduan)}
             disabled={isLoading}
             className={inputClass}
           >
             {aksi.map((option) => (
               <option key={option.value} value={option.value}>
-                {option.label}
+                {option.value === 'DiteruskanKecamatan'
+                  ? `Teruskan ke Kecamatan ${kecamatanNama}`
+                  : option.label}
               </option>
             ))}
           </select>
           <p className="mt-1 text-xs text-muted">
-            Status berubah berurutan. Hanya tindakan berikutnya yang tersedia.
+            {effectiveStatus === 'DiteruskanKecamatan'
+              ? `Aduan akan diteruskan dan ditangani oleh petugas Kecamatan ${kecamatanNama}.`
+              : 'Status berubah berurutan. Hanya tindakan berikutnya yang tersedia.'}
           </p>
         </div>
 
