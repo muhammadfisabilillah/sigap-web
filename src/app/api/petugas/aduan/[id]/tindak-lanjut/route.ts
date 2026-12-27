@@ -43,7 +43,7 @@ export async function POST(
     if (!aduan) {
       return NextResponse.json({ ok: false, error: 'Aduan tidak ditemukan' }, { status: 404 });
     }
-    if (aduan.kecamatanId !== viewer.kecamatanId) {
+    if (!viewer.kecamatanId || aduan.kecamatanId !== viewer.kecamatanId) {
       return NextResponse.json(
         { ok: false, error: 'Aduan ini di luar wilayah kerja Anda' },
         { status: 403 },

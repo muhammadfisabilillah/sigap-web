@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { Suspense } from 'react';
 import { connection } from 'next/server';
 import { DashboardShell } from '@/src/components/dashboard/dashboard-shell';
@@ -60,7 +61,7 @@ async function AdminAduan({
             const active = (status ?? '') === filter.value;
             const href = filter.value ? `/admin/aduan?status=${filter.value}` : '/admin/aduan';
             return (
-              <a
+              <Link
                 key={filter.value || 'semua'}
                 href={href}
                 className={`rounded-full px-3.5 py-1.5 text-xs font-bold transition-all ${
@@ -70,7 +71,7 @@ async function AdminAduan({
                 }`}
               >
                 {filter.label}
-              </a>
+              </Link>
             );
           })}
         </div>
@@ -84,6 +85,7 @@ async function AdminAduan({
       <AduanList
         aduan={aduan}
         basePath="/admin/aduan"
+        showAdminActions
         emptyMessage="Tidak ada aduan dengan filter ini."
       />
     </DashboardShell>

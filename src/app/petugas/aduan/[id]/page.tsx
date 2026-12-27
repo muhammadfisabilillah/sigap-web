@@ -52,7 +52,7 @@ async function PetugasDetailAduan({ params }: { params: Promise<{ id: string }> 
     );
   }
 
-  if (row.kecamatanId !== user.kecamatanId) {
+  if (!user.kecamatanId || row.kecamatanId !== user.kecamatanId) {
     return (
       <DashboardShell user={user} title="Detail Aduan" subtitle="Di luar wilayah kerja.">
         <div className="sigap-glass-card rounded-[28px] p-8 text-center">

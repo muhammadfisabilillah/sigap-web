@@ -21,10 +21,17 @@ export async function GET(request: Request) {
   const scope = new URL(request.url).searchParams.get('scope') ?? 'mine';
 
   try {
-    const rows =
-      scope === 'public'
-        ? await db.orm.public.Aduan.all()
-        : await db.orm.public.Aduan.where({ pelaporId: user.id }).all();
+    let rows;
+    if (user.role === 'Petugas') {
+      rows = user.kecamatanId
+        ? await db.orm.public.Aduan.where({ kecamatanId: user.kecamatanId }).all()
+        : [];
+    } else {
+      rows =
+        scope === 'public'
+          ? await db.orm.public.Aduan.all()
+          : await db.orm.public.Aduan.where({ pelaporId: user.id }).all();
+    }
 
     return NextResponse.json({ ok: true, aduan: await enrichAduan(rows as AduanRow[]) });
   } catch (error) {

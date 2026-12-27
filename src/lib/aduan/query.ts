@@ -7,6 +7,7 @@ export type AduanRow = {
   pelaporId: number;
   kategoriId: number;
   kecamatanId: number;
+  instansiId?: number | null;
   judul: string;
   deskripsi: string;
   latitude: number;
@@ -18,14 +19,16 @@ export type AduanRow = {
 };
 
 export async function enrichAduan(rows: AduanRow[]): Promise<AduanItem[]> {
-  const [kategoriList, kecamatanList, fotoList] = await Promise.all([
+  const [kategoriList, kecamatanList, instansiList, fotoList] = await Promise.all([
     db.orm.public.Kategori.all(),
     db.orm.public.Kecamatan.all(),
+    db.orm.public.Instansi.all(),
     db.orm.public.FotoAduan.all(),
   ]);
 
   const kategoriMap = new Map(kategoriList.map((k) => [k.id, k.nama]));
   const kecamatanMap = new Map(kecamatanList.map((k) => [k.id, k.nama]));
+  const instansiMap = new Map(instansiList.map((i) => [i.id, i.nama]));
   const fotoByAduan = new Map<number, string[]>();
   for (const foto of fotoList) {
     const list = fotoByAduan.get(foto.aduanId) ?? [];
@@ -48,6 +51,7 @@ export async function enrichAduan(rows: AduanRow[]): Promise<AduanItem[]> {
       createdAt: row.createdAt,
       kategoriNama: kategoriMap.get(row.kategoriId) ?? '-',
       kecamatanNama: kecamatanMap.get(row.kecamatanId) ?? '-',
+      instansiNama: row.instansiId ? (instansiMap.get(row.instansiId) ?? null) : null,
       fotoUrls: fotoByAduan.get(row.id) ?? [],
     }));
 }
